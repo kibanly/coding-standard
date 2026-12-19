@@ -56,7 +56,7 @@ for rules in rules.neon rules-strict.neon; do
     step "PHPStan with $rules"
     sed -i "s#src/PhpStan/config/[a-z-]*\.neon#src/PhpStan/config/$rules#" phpstan.dist.neon
     set +e
-    vendor/bin/phpstan analyse --no-progress --error-format=raw --memory-limit=1G > "$work/phpstan.txt" 2>&1
+    vendor/bin/phpstan analyse --no-progress --error-format=json --memory-limit=1G > "$work/phpstan.txt"
     status=$?
     set -e
     cat "$work/phpstan.txt"
@@ -64,9 +64,9 @@ for rules in rules.neon rules-strict.neon; do
     expected=(disallowed.debug extra.constantType extra.classSuffix)
     [[ $rules == rules-strict.neon ]] && expected+=(extra.finalClass)
     for identifier in "${expected[@]}"; do
-        grep -q "$identifier" "$work/phpstan.txt" || fail "PHPStan with $rules did not report $identifier"
+        grep -q "\"identifier\":\"$identifier\"" "$work/phpstan.txt" || fail "PHPStan with $rules did not report $identifier"
     done
-    if [[ $rules == rules.neon ]] && grep -q 'extra.finalClass' "$work/phpstan.txt"; then
+    if [[ $rules == rules.neon ]] && grep -q '"identifier":"extra.finalClass"' "$work/phpstan.txt"; then
         fail "PHPStan with rules.neon reported extra.finalClass, which only the stricter analysis has"
     fi
 done
