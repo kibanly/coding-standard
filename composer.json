@@ -20,7 +20,9 @@
     "authors": [
         {
             "name": "Kibanly",
-            "homepage": "https://github.com/kibanly"
+            "email": "kibanlyhq@gmail.com",
+            "homepage": "https://github.com/kibanly",
+            "role": "Developer"
         }
     ],
     "support": {
@@ -64,10 +66,6 @@
         "allow-plugins": {
             "phpstan/extension-installer": true
         },
-        "audit": {
-            "abandoned": "fail"
-        },
-        "bin-dir": "bin",
         "optimize-autoloader": true,
         "platform": {
             "php": "8.5.13"
@@ -75,7 +73,11 @@
         "preferred-install": {
             "*": "dist"
         },
-        "sort-packages": true
+        "bin-dir": "bin",
+        "sort-packages": true,
+        "audit": {
+            "abandoned": "fail"
+        }
     },
     "autoload": {
         "psr-4": {
