@@ -1,0 +1,7 @@
+# larastan/larastan (https://github.com/larastan/larastan), 3.12 or later: Laravel's queued jobs
+parameters:
+    checkDispatchInTransactionAfterCommit: true
+    checkBatchedJobIsBatchable: true
+    noBatchedUniqueJob: true
+    checkUniqueJobUniqueId: true
+    checkJobSerializesModels: true

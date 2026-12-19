@@ -1,0 +1,5 @@
+parameters:
+    # phpstan/phpstan-symfony (https://github.com/phpstan/phpstan-symfony)
+    symfony:
+        consoleApplicationLoader: ../support/console-application.php
+        constantHassers: true

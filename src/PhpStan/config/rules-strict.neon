@@ -1,0 +1,48 @@
+# The stricter analysis: the standard at level 8 (https://phpstan.org/user-guide/rule-levels), without asking for the
+# value types of arrays nor the types of generics, which a project does not always know or write in a standard PHPDoc
+includes:
+    - rules.neon
+parameters:
+    level: 8
+    exceptions:
+        implicitThrows: true
+        reportUncheckedExceptionDeadCatch: true
+        uncheckedExceptionRegexes: []
+        uncheckedExceptionClasses:
+            - Error
+        checkedExceptionRegexes: []
+        checkedExceptionClasses: []
+        check:
+            missingCheckedExceptionInThrows: false
+            throwTypeCovariance: true
+    checkMissingCallableSignature: false
+    checkBenevolentUnionTypes: true
+    reportPossiblyNonexistentGeneralArrayOffset: false
+    reportPossiblyNonexistentConstantArrayOffset: true
+    checkMissingOverrideMethodAttribute: true
+    checkMissingOverridePropertyAttribute: true
+    checkStrictPrintfPlaceholderTypes: true
+    extra:
+        finalClasses: true
+        readonlyProperties: true
+
+    # bleedingEdge (https://phpstan.org/blog/what-is-bleeding-edge)
+    featureToggles:
+        bleedingEdge: true
+        reportTooWideBool: true
+        unusedVariable: true
+        unusedParameters: true
+        unresolvedTemplateArguments: true
+        closureSignaturesFromUsages: true
+        staticVariablesFromUsages: true
+        checkMixedWitnessTypes: true
+        recursiveLoopTypes: true
+        reportNestedTooWideType: true
+
+    ignoreErrors:
+        -
+            identifier: missingType.iterableValue
+            reportUnmatched: false
+        -
+            identifier: missingType.generics
+            reportUnmatched: false

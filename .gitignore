@@ -1,0 +1,20 @@
+###> IDE ###
+/.idea/
+.vscode
+**/.DS_Store
+###< IDE ###
+
+###> coding-standard ###
+/vendor/
+/bin/
+/var/
+/composer.lock
+###< coding-standard ###
+
+###> friendsofphp/php-cs-fixer ###
+/.php-cs-fixer.cache
+###< friendsofphp/php-cs-fixer ###
+
+###> decisiones (the panel of Claude Code, local) ###
+/docs/decisiones/
+###< decisiones ###

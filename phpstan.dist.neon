@@ -1,0 +1,6 @@
+includes:
+    - src/PhpStan/config/rules-strict.neon
+parameters:
+    level: 8
+    paths:
+        - src/

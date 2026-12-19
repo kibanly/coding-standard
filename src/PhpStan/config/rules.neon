@@ -1,0 +1,159 @@
+# phpstan/phpstan (https://phpstan.org/config-reference)
+# The standard's own rules are in rules/extra.neon; extensions.php adds Symfony's, Doctrine's and Laravel's
+# (rules/), when the project has them.
+includes:
+    - rules/extra.neon
+    - extensions.php
+
+parameters:
+    level: 5
+    parallel:
+        maximumNumberOfProcesses: auto
+        processTimeout: 600.0
+    paths:
+        - %currentWorkingDirectory%/src
+    treatPhpDocTypesAsCertain: false
+    projectType: closed
+    resultCacheChecksProjectExtensionFilesDependencies: true
+    reportUnmatchedIgnoredErrors: true
+    reportIgnoresWithoutComments: true
+
+    polluteScopeWithLoopInitialAssignments: false
+    polluteScopeWithAlwaysIterableForeach: false
+    polluteScopeWithBlock: false
+    checkExplicitMixedMissingReturn: true
+    checkFunctionNameCase: true
+    checkInternalClassCaseSensitivity: true
+    reportMaybesInMethodSignatures: false
+    reportMaybesInPropertyPhpDocTypes: true
+    reportStaticMethodSignatures: false
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+    checkTooWideParameterOutInProtectedAndPublicMethods: false
+    checkTooWideThrowTypesInProtectedAndPublicMethods: true
+    checkUninitializedProperties: true
+    additionalConstructors:
+        - Symfony\Component\Console\Command\Command::initialize
+    checkDynamicProperties: true
+    rememberPossiblyImpureFunctionValues: true
+    reportAlwaysTrueInLastCondition: true
+    reportNonIntStringArrayKey: true
+    reportUnsafeArrayStringKeyCasting: null
+    reportWrongPhpDocTypeInVarTag: true
+    reportAnyTypeWideningInVarTag: true
+    checkMissingOverrideMethodAttribute: false
+    checkMissingOverridePropertyAttribute: false
+    checkMissingOverrideConstantAttribute: null
+    checkStrictPrintfPlaceholderTypes: false
+
+    # phpstan/phpstan-strict-rules (https://github.com/phpstan/phpstan-strict-rules)
+    strictRules:
+        allRules: false
+        uselessCast: true
+        requireParentConstructorCall: true
+        illegalConstructorMethodCall: true
+        dynamicCallOnStaticMethod: true
+        matchingInheritedMethodNames: true
+        overwriteVariablesWithLoop: true
+        strictArrayFilter: true
+        numericOperandsInArithmeticOperators: true
+        switchConditionsMatchingType: true
+        noVariableVariables: true
+
+    # bleedingEdge (https://phpstan.org/blog/what-is-bleeding-edge)
+    featureToggles:
+        checkNonStringableDynamicAccess: true
+        checkParameterCastableToNumberFunctions: true
+        checkPrintfParameterTypes: true
+        internalTag: true
+        checkExtensionsForComparisonOperators: true
+        assignToByRefForeachExpr: true
+        magicDirInInclude: true
+        checkDateIntervalConstructor: true
+        reportMethodPurityOverride: true
+        checkDynamicConstantNameValues: true
+        unusedLabel: true
+        newOnNonObject: true
+        unnecessaryNullCoalesce: true
+        finiteTypesInHaystack: true
+        switchConditionAlwaysFalse: true
+        checkImportedClassNameCase: true
+        sortWithoutEffect: true
+        backedEnumFromParameterType: true
+        checkWholePhpVersionRange: true
+        replaceCountMismatch: true
+        checkMoreParameterCastableToStringFunctions: true
+        checkTemplateTypeBounds: true
+        reportTemplateInImportedTypeAlias: true
+        checkAssertTagsCompatibility: true
+        checkConditionalParameterTypes: true
+        rawMessageInBaseline: true
+        reuseCollectedDataRuleErrors: true
+        reportPreciseLineForUnusedFunctionParameter: true
+
+    extra:
+        naming:
+            suffixes:
+                Throwable: Exception
+            interfaceSuffix: Interface
+            traitSuffix: Trait
+            uppercaseConstants: true
+
+        typedConstants: true
+
+        # the stricter analysis turns them on (rules-strict.neon)
+        finalClasses: false
+        readonlyProperties: false
+
+        caughtExceptions:
+            emptyCatch: true
+            previousException: true
+
+        disallowedCalls:
+            -
+                functions: [dd, dump, var_dump, debug_zval_dump, debug_print_backtrace, xdebug_break, error_log]
+                message: 'debugging left behind: use the logger'
+                identifier: disallowed.debug
+            -
+                functions: [print_r, var_export]
+                message: 'debugging left behind: use the logger'
+                identifier: disallowed.debug
+                allowWithArgument:
+                    position: 2
+                    name: return
+                    value: true
+            -
+                functions: [die, exit]
+                message: 'ends the process behind the framework''s back: throw an exception or return'
+                identifier: disallowed.exit
+            -
+                functions: [eval, extract, phpinfo, putenv]
+                message: 'unsafe: it runs strings as code, overwrites variables or reveals the environment'
+                identifier: disallowed.unsafe
+            -
+                functions: [apache_setenv, dl, highlight_file, show_source, posix_getpwuid, posix_kill, posix_mkfifo, posix_mknod, proc_nice, pfsockopen, socket_create_listen, socket_listen]
+                message: 'unsafe: it reveals the source code or the system, loads code, or handles processes, files and sockets behind the framework''s back'
+                identifier: disallowed.unsafe
+            -
+                functions: [exec, passthru, proc_open, shell_exec, system, popen, pcntl_exec]
+                message: 'runs a shell command, open to command injection: use symfony/process with a list of arguments'
+                identifier: disallowed.execution
+            -
+                functions: [unserialize]
+                message: 'can create any object (object injection): pass the options with allowed_classes'
+                identifier: disallowed.unserialize
+                allowWithArgument:
+                    position: 2
+                    name: options
+                    key: allowed_classes
+                    notValue: true
+            -
+                functions: [rand, mt_rand, uniqid, lcg_value]
+                message: 'predictable, so a PIN, a token or a secret made with it can be guessed: use random_int() or random_bytes()'
+                identifier: disallowed.random
+            -
+                classes: [DateTime, DateTimeImmutable]
+                functions: [date_create, date_create_immutable, date_create_from_format, date_create_immutable_from_format]
+                message: 'the domain model''s dates are value objects of its own: native dates stay in the infrastructure (mapping, API clients)'
+                identifier: disallowed.dateTime
+                usages: [new, staticMethod, property, parameter, return]
+                disallowIn: ['*/Domain/*Model/*', '*/Domain/*Entity/*', '*/Domain/*VO/*', '*/Domain/*ValueObject/*', '*/Domain/*VOS/*']

@@ -1,0 +1,5 @@
+includes:
+    - vendor/kibanly/coding-standard/src/PhpStan/config/rules.neon
+
+parameters:
+    tmpDir: var/cache/phpstan

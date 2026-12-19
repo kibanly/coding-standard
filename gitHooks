@@ -1,0 +1,14 @@
+#!/bin/bash
+
+if [[ -n "${PIPELINE+set}" || -n "${CI+set}" ]]; then
+    exit 0
+fi
+
+if ! git rev-parse --git-dir >/dev/null 2>&1; then
+    exit 0
+fi
+
+if [[ "$(git config core.hooksPath)" != ".githooks" ]]; then
+    git config core.hooksPath .githooks
+    echo "Git hooks path set to .githooks"
+fi

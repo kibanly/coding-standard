@@ -1,0 +1,107 @@
+# The standard's own rules (src/PhpStan/Rules) and the schema of their configuration under extra, whose values are in
+# rules.neon: a project adds to the lists in its phpstan.dist.neon (a group of its own in disallowedCalls, or the same
+# functions again with allowIn to allow them in a path)
+parametersSchema:
+    extra: structure([
+        naming: structure([
+            suffixes: arrayOf(string(), string())
+            interfaceSuffix: schema(string(), nullable())
+            traitSuffix: schema(string(), nullable())
+            uppercaseConstants: bool()
+        ])
+        typedConstants: bool()
+        finalClasses: bool()
+        readonlyProperties: bool()
+        caughtExceptions: structure([
+            emptyCatch: bool()
+            previousException: bool()
+        ])
+        disallowedCalls: listOf(structure([
+            ?functions: listOf(string())
+            ?classes: listOf(string())
+            message: string()
+            identifier: schema(string(), pattern('[a-zA-Z0-9](?:[a-zA-Z0-9.]*[a-zA-Z0-9])?'))
+            ?allowWithArgument: schema(anyOf(structure([
+                position: int()
+                name: string()
+                ?key: schema(string(), nullable())
+                ?value: schema(anyOf(bool(), int(), string()), nullable())
+                ?notValue: schema(anyOf(bool(), int(), string()), nullable())
+            ])), nullable())
+            ?allowIn: listOf(string())
+            ?disallowIn: listOf(string())
+            ?usages: listOf(string())
+        ]))
+    ])
+
+services:
+    -
+        class: Kibanly\CodingStandard\PhpStan\ClassLikeParser
+    -
+        class: Kibanly\CodingStandard\PhpStan\Rules\NamingRule
+        arguments:
+            suffixes: %extra.naming.suffixes%
+            interfaceSuffix: %extra.naming.interfaceSuffix%
+            traitSuffix: %extra.naming.traitSuffix%
+            uppercaseConstants: %extra.naming.uppercaseConstants%
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Kibanly\CodingStandard\PhpStan\Rules\TypedConstantRule
+        arguments:
+            enabled: %extra.typedConstants%
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Kibanly\CodingStandard\PhpStan\Rules\DisallowedCallsChecker
+        arguments:
+            disallowedCalls: %extra.disallowedCalls%
+            rootDir: %currentWorkingDirectory%
+    -
+        class: Kibanly\CodingStandard\PhpStan\Rules\DisallowedCallsRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Kibanly\CodingStandard\PhpStan\Rules\DisallowedCallablesRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Kibanly\CodingStandard\PhpStan\Rules\DisallowedClassesExtension
+        tags:
+            - phpstan.restrictedClassNameUsageExtension
+    -
+        class: Kibanly\CodingStandard\PhpStan\Properties\StaticConstructorPropertiesExtension
+        tags:
+            - phpstan.properties.readWriteExtension
+    -
+        class: Kibanly\CodingStandard\PhpStan\Rules\CaughtExceptionRule
+        arguments:
+            emptyCatch: %extra.caughtExceptions.emptyCatch%
+            previousException: %extra.caughtExceptions.previousException%
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Kibanly\CodingStandard\PhpStan\Doctrine\ProxiedEntities
+        factory: Kibanly\CodingStandard\PhpStan\Doctrine\ProxiedEntities::fromContainer
+    -
+        class: Kibanly\CodingStandard\PhpStan\Collectors\ExtendedClassCollector
+        arguments:
+            enabled: %extra.finalClasses%
+        tags:
+            - phpstan.collector
+    -
+        class: Kibanly\CodingStandard\PhpStan\Collectors\NonFinalClassCollector
+        arguments:
+            enabled: %extra.finalClasses%
+        tags:
+            - phpstan.collector
+    -
+        class: Kibanly\CodingStandard\PhpStan\Rules\FinalClassRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Kibanly\CodingStandard\PhpStan\Rules\ReadonlyPropertyRule
+        arguments:
+            enabled: %extra.readonlyProperties%
+        tags:
+            - phpstan.rules.rule

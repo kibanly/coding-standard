@@ -1,0 +1,118 @@
+{
+    "name": "kibanly/coding-standard",
+    "description": "Kibanly coding standard for PHP 8.5+ projects: a PHP-CS-Fixer rule set and a PHPStan configuration with its own rules",
+    "keywords": [
+        "kibanly",
+        "coding-standard",
+        "code-style",
+        "static-analysis",
+        "php-cs-fixer",
+        "phpstan",
+        "phpstan-rules",
+        "phpstan-extension",
+        "symfony",
+        "doctrine",
+        "laravel"
+    ],
+    "homepage": "https://github.com/kibanly/coding-standard",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Iván de Montserrat",
+            "homepage": "https://github.com/kibanly"
+        },
+        {
+            "name": "Kibanly",
+            "homepage": "https://github.com/kibanly"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/kibanly/coding-standard/issues",
+        "source": "https://github.com/kibanly/coding-standard"
+    },
+    "require": {
+        "php": ">=8.5",
+        "ext-simplexml": "*",
+        "friendsofphp/php-cs-fixer": "^3.95.32",
+        "phpstan/extension-installer": "^1.4.4",
+        "phpstan/phpstan": "^2.4.0",
+        "phpstan/phpstan-beberlei-assert": "^2.0",
+        "phpstan/phpstan-deprecation-rules": "^2.0.7",
+        "phpstan/phpstan-strict-rules": "^2.1.3"
+    },
+    "require-dev": {
+        "ext-mbstring": "*",
+        "doctrine/orm": "^3.5",
+        "doctrine/persistence": "^3.4 || ^4.0",
+        "larastan/larastan": "^3.12",
+        "phpstan/phpstan-doctrine": "^2.0.28",
+        "phpstan/phpstan-symfony": "^2.1",
+        "phpunit/phpunit": "^12.5 || ^13.5",
+        "symfony/dotenv": "^7.4 || ^8.0",
+        "symfony/framework-bundle": "^7.4 || ^8.0",
+        "symfony/http-kernel": "^7.4 || ^8.0"
+    },
+    "conflict": {
+        "phpunit/phpunit": "<10.0"
+    },
+    "suggest": {
+        "doctrine/persistence": "PHPStan: the EntityManager of a Symfony project with Doctrine (src/PhpStan/config/rules/doctrine.neon)",
+        "larastan/larastan": "PHPStan: Laravel's facades, container and Eloquent, with its queued jobs checked (3.12 or later, src/PhpStan/config/rules/laravel.neon)",
+        "phpstan/phpstan-symfony": "PHPStan: Symfony's container, services and Messenger, with the project's console and dev container (src/PhpStan/config/rules/symfony.neon)",
+        "phpstan/phpstan-doctrine": "PHPStan: Doctrine's queries, repositories and mapping, with every EntityManager of the project (2.0.28 or later, src/PhpStan/config/rules/doctrine.neon)",
+        "symfony/dotenv": "PHPStan: the .env of a Symfony project, for its kernel and its container",
+        "symfony/http-kernel": "PHPStan: the kernel of a Symfony project, for its console and its container"
+    },
+    "config": {
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        },
+        "audit": {
+            "abandoned": "fail"
+        },
+        "bin-dir": "bin",
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.5.13"
+        },
+        "preferred-install": {
+            "*": "dist"
+        },
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "Kibanly\\CodingStandard\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kibanly\\CodingStandard\\Tests\\": "tests/"
+        },
+        "classmap": [
+            "tests/Fixtures/phpstan/Rules/"
+        ],
+        "exclude-from-classmap": [
+            "tests/Fixtures/php-cs-fixer/",
+            "tests/Fixtures/phpstan/Project/"
+        ]
+    },
+    "extra": {
+        "phpstan/extension-installer": {
+            "ignore": [
+                "larastan/larastan"
+            ]
+        }
+    },
+    "scripts": {
+        "code-check": "make code-check",
+        "git-hooks": "./gitHooks",
+        "post-install-cmd": [
+            "@git-hooks"
+        ],
+        "post-update-cmd": [
+            "@git-hooks"
+        ]
+    }
+}

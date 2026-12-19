@@ -1,0 +1,7 @@
+services:
+    -
+        class: Kibanly\CodingStandard\PhpStan\ClassLikeParser
+    -
+        class: Kibanly\CodingStandard\PhpStan\Properties\StaticConstructorPropertiesExtension
+        tags:
+            - phpstan.properties.readWriteExtension

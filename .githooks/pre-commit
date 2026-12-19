@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+
+make code-check
+
+echo ""
+echo "All pre-commit checks passed."

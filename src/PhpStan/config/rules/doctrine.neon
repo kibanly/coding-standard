@@ -1,0 +1,13 @@
+parameters:
+    # phpstan/phpstan-doctrine (https://github.com/phpstan/phpstan-doctrine)
+    doctrine:
+        objectManagerLoader: ../support/manager-registry.php
+        reportDynamicQueryBuilders: false
+        reportUnknownTypes: true
+        allowNullablePropertyForRequiredField: false
+        allCollectionsSelectable: true
+        literalString: false
+        repositoryClass: null
+        ormRepositoryClass: null
+        odmRepositoryClass: null
+        queryBuilderClass: null

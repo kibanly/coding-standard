@@ -1,0 +1,66 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+        tags: ['v*']
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    code-check:
+        name: Code check (${{ matrix.dependencies }} dependencies)
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                dependencies: [highest, lowest]
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.5'
+                  extensions: mbstring, posix, simplexml
+                  coverage: none
+                  tools: composer:v2
+
+            - name: composer.json
+              run: composer validate --strict
+
+            - name: Dependencies
+              run: composer update --no-interaction --no-progress ${{ matrix.dependencies == 'lowest' && '--prefer-lowest' || '' }}
+
+            - name: Known vulnerabilities
+              if: matrix.dependencies == 'highest'
+              run: composer audit
+
+            - name: PHP-CS-Fixer, PHPStan and PHPUnit
+              run: make code-check
+
+    consumer:
+        name: Installed as a project gets it (${{ matrix.dependencies }} dependencies)
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                dependencies: [highest, lowest]
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.5'
+                  extensions: mbstring, posix, simplexml
+                  coverage: none
+                  tools: composer:v2
+
+            - name: Archive, install and run the standard
+              run: tests/consumer-install.sh ${{ matrix.dependencies == 'lowest' && '--prefer-lowest' || '' }}

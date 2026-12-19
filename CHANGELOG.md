@@ -1,0 +1,13 @@
+# Changelog
+
+Every release, by [Semantic Versioning](https://semver.org) (see [Versioning](README.md#versioning)): a minor version
+can make a check stricter and PHP-CS-Fixer change code.
+
+## 1.0.0
+
+First release of `kibanly/coding-standard`:
+
+- PHP-CS-Fixer: the rule set `@CodingStandard/standard` (`Kibanly\CodingStandard\PhpCsFixer\StandardSet`).
+- PHPStan: `rules.neon` (level 5) and `rules-strict.neon` (level 8), with the standard's own rules (naming, typed
+  constants, disallowed calls and classes, caught exceptions, final classes, readonly properties) and the configuration
+  of Symfony, Doctrine and Laravel when the project has them.
