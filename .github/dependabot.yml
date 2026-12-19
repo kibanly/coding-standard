@@ -1,0 +1,20 @@
+version: 2
+updates:
+    # The actions of the CI, pinned by their commit
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+      groups:
+          actions:
+              patterns: ['*']
+
+    # composer.json's constraints: a new major of PHP-CS-Fixer, PHPStan or a dev dependency the constraint does not take
+    - package-ecosystem: composer
+      directory: /
+      schedule:
+          interval: weekly
+      versioning-strategy: increase-if-necessary
+      groups:
+          minor-and-patch:
+              update-types: [minor, patch]

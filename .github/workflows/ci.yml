@@ -5,6 +5,9 @@ on:
         branches: [main]
         tags: ['v*']
     pull_request:
+    # Every Monday: the dependencies float with ^, so a new PHP-CS-Fixer or PHPStan can break the standard with no change here
+    schedule:
+        - cron: '0 6 * * 1'
     workflow_dispatch:
 
 permissions:
@@ -23,9 +26,9 @@ jobs:
             matrix:
                 dependencies: [highest, lowest]
         steps:
-            - uses: actions/checkout@v5
+            - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
-            - uses: shivammathur/setup-php@v2
+            - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
               with:
                   php-version: '8.5'
                   extensions: mbstring, posix, simplexml
@@ -53,9 +56,9 @@ jobs:
             matrix:
                 dependencies: [highest, lowest]
         steps:
-            - uses: actions/checkout@v5
+            - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
-            - uses: shivammathur/setup-php@v2
+            - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
               with:
                   php-version: '8.5'
                   extensions: mbstring, posix, simplexml

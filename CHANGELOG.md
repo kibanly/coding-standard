@@ -3,6 +3,12 @@
 Every release, by [Semantic Versioning](https://semver.org) (see [Versioning](README.md#versioning)): a minor version
 can make a check stricter and PHP-CS-Fixer change code.
 
+## Unreleased
+
+- `require.php` is `^8.5` instead of `>=8.5`: PHP 9 is not taken before it is tested.
+- The README is a short guide; the detail of every rule is in `docs/`, which the package now ships.
+- `SECURITY.md`, with how to report a vulnerability privately.
+
 ## 1.0.0
 
 First release of `kibanly/coding-standard`:

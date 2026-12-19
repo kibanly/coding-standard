@@ -22,7 +22,7 @@ mkdir "$work/source" "$work/package"
 for unwanted in tests .github .githooks gitHooks Makefile phpunit.xml.dist phpstan.dist.neon .php-cs-fixer.dist.php; do
     [[ ! -e "$work/package/$unwanted" ]] || fail "The archive has $unwanted"
 done
-for wanted in LICENSE README.md CHANGELOG.md composer.json src/PhpCsFixer/StandardSet.php src/PhpStan/config/rules.neon \
+for wanted in LICENSE README.md CHANGELOG.md SECURITY.md docs/phpstan.md composer.json src/PhpCsFixer/StandardSet.php src/PhpStan/config/rules.neon \
     src/PhpStan/config/rules-strict.neon src/PhpStan/config/extensions.php src/PhpStan/config/rules/extra.neon \
     src/PhpStan/config/support/console-application.php; do
     [[ -e "$work/package/$wanted" ]] || fail "The archive does not have $wanted"
